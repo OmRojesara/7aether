@@ -574,3 +574,22 @@ html,body{overflow-x:clip}
 .hero7 .field{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){.giantMark img{animation:none}}
+
+/* Giant 7 hero V2 (2026-12-28): decluttered after "layout crowded" feedback. */
+.hero7{padding-top:max(11vw,130px)}
+.lead7{grid-template-columns:1.35fr .65fr;padding-bottom:4.5vw}
+.lead7 h1{font-size:5.6vw;line-height:1}
+.lead7 .heroSub{max-width:27vw;margin-top:2.4vw}
+.heroActions{margin-top:2.8vw}
+.giantMark{margin-bottom:0}
+.giantMark img{width:min(25vw,420px);filter:none}
+.hero7 .field{margin-top:0}
+.hero7 .bounds span{display:none}
+@media(max-width:720px){
+.hero7{padding-top:128px}
+.lead7 h1{font-size:13.5vw}
+.lead7 .heroSub{max-width:88%;margin-top:22px}
+.heroActions{margin-top:28px}
+.giantMark{margin:6vw 0 -4vw}
+.giantMark img{width:44vw}
+}
