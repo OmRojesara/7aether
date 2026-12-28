@@ -3,8 +3,8 @@ import { privacyHtml } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy — 7Aether",
-  description: "How 7Aether handles your data: your project brief is created in your browser, and this site uses no advertising cookies.",
+  title: "Privacy — 7aether",
+  description: "How 7aether handles your data: your project brief is created in your browser, and this site uses no advertising cookies.",
   path: "/privacy/",
 });
 

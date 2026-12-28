@@ -263,7 +263,7 @@ if(q('form')){
  if(!navigator.share)q('#share').textContent='Copy brief'
  form.onsubmit=async e=>{
   e.preventDefault()
-  const text='7Aether — Project brief\n\n'+Array.from(new FormData(form)).map(([key,value])=>key+' — '+value).join('\n\n')
+  const text='7aether — Project brief\n\n'+Array.from(new FormData(form)).map(([key,value])=>key+' — '+value).join('\n\n')
   if(e.submitter===q('#share')){
    try{
     if(navigator.share){await navigator.share({title:'Project brief',text});out.textContent=''}
@@ -271,7 +271,7 @@ if(q('form')){
    }catch(err){if(err.name!=='AbortError')out.textContent='Sharing is unavailable. Download your brief instead.'}
   }else{
    const a=document.createElement('a')
-   a.download='7Aether-Brief.txt'
+   a.download='7aether-Brief.txt'
    a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}))
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
    out.textContent='Download started. Share the file when you’re ready.'

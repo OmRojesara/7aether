@@ -33,7 +33,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     name: service.name,
     description: service.description,
     url: `${SITE_URL}/services/${service.slug}/`,
-    provider: { "@type": "ProfessionalService", name: "7Aether", url: `${SITE_URL}/` },
+    provider: { "@type": "ProfessionalService", name: "7aether", url: `${SITE_URL}/` },
     areaServed: "IN",
   };
   return (

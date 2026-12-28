@@ -3,8 +3,8 @@ import { careersHtml } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Careers — 7Aether, Ahmedabad",
-  description: "Join the 7Aether studio in Ahmedabad. See current open roles in web design, development and product design.",
+  title: "Careers — 7aether, Ahmedabad",
+  description: "Join the 7aether studio in Ahmedabad. See current open roles in web design, development and product design.",
   path: "/careers/",
 });
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://7aether.com";
-export const SITE_NAME = "7Aether";
+export const SITE_NAME = "7aether";
 
 export function pageMetadata(opts: {
   title: string;
@@ -41,9 +41,9 @@ export const services: Service[] = [
   {
     slug: "web-design-development",
     name: "Web Design & Development",
-    title: "Web Design & Development in Ahmedabad — 7Aether",
+    title: "Web Design & Development in Ahmedabad — 7aether",
     description:
-      "7Aether plans, designs and builds business websites and online stores you can update — a design and development studio in Ahmedabad, India.",
+      "7aether plans, designs and builds business websites and online stores you can update — a design and development studio in Ahmedabad, India.",
     intro:
       "Your website should make the next step obvious. We plan each page, design it for every screen and build a site you can update.",
     points: ["Business websites", "Online stores", "Content management"],
@@ -51,9 +51,9 @@ export const services: Service[] = [
   {
     slug: "ui-ux-product-design",
     name: "UI/UX & Product Design",
-    title: "UI/UX & Product Design — 7Aether, Ahmedabad",
+    title: "UI/UX & Product Design — 7aether, Ahmedabad",
     description:
-      "User flows, interactive prototypes and design systems from 7Aether, a design and development studio in Ahmedabad. Try a working prototype before code.",
+      "User flows, interactive prototypes and design systems from 7aether, a design and development studio in Ahmedabad. Try a working prototype before code.",
     intro:
       "We map the steps people take, from their first visit to their everyday routine. Try a working prototype before we write code.",
     points: ["User flows", "Interactive prototypes", "Design systems"],
@@ -61,9 +61,9 @@ export const services: Service[] = [
   {
     slug: "mobile-app-development",
     name: "Mobile App Development",
-    title: "Mobile App Development (iOS & Android) — 7Aether",
+    title: "Mobile App Development (iOS & Android) — 7aether",
     description:
-      "7Aether builds iOS and Android apps around the things people do on the move, with offline access and app store releases.",
+      "7aether builds iOS and Android apps around the things people do on the move, with offline access and app store releases.",
     intro:
       "We build iOS and Android apps around the things people do on the move, from booking a slot to checking an order.",
     points: ["iOS & Android", "Offline access", "App store releases"],
@@ -71,9 +71,9 @@ export const services: Service[] = [
   {
     slug: "custom-software-development",
     name: "Custom Software Development",
-    title: "Custom Software Development — 7Aether, Ahmedabad",
+    title: "Custom Software Development — 7aether, Ahmedabad",
     description:
-      "Internal tools, customer portals and API integrations built by 7Aether in Ahmedabad. Turn the spreadsheet your team depends on into a shared tool.",
+      "Internal tools, customer portals and API integrations built by 7aether in Ahmedabad. Turn the spreadsheet your team depends on into a shared tool.",
     intro:
       "Show us the spreadsheet your team depends on. We can turn it into a shared tool with the right access for each person.",
     points: ["Internal tools", "Customer portals", "API integrations"],
@@ -81,9 +81,9 @@ export const services: Service[] = [
   {
     slug: "desktop-application-development",
     name: "Desktop Application Development",
-    title: "Desktop Application Development — 7Aether",
+    title: "Desktop Application Development — 7aether",
     description:
-      "Windows and macOS desktop software from 7Aether, with local storage and device integration for work that happens at a desk.",
+      "Windows and macOS desktop software from 7aether, with local storage and device integration for work that happens at a desk.",
     intro:
       "We build software for work that happens at a desk, even when the network drops or the files need to stay local.",
     points: ["Windows & macOS", "Local storage", "Device integration"],
@@ -91,9 +91,9 @@ export const services: Service[] = [
   {
     slug: "ai-agent-development",
     name: "AI Agent Development",
-    title: "AI Agent Development — 7Aether, Ahmedabad",
+    title: "AI Agent Development — 7aether, Ahmedabad",
     description:
-      "AI agents with a specific job, knowledge search, tool connections and human approval steps — built by 7Aether in Ahmedabad, India.",
+      "AI agents with a specific job, knowledge search, tool connections and human approval steps — built by 7aether in Ahmedabad, India.",
     intro:
       "Give an agent a specific job, like finding the right policy or drafting a reply. You decide where it needs human approval.",
     points: ["Knowledge search", "Tool connections", "Approval steps"],
@@ -101,9 +101,9 @@ export const services: Service[] = [
   {
     slug: "business-workflow-automation",
     name: "Business & Workflow Automation",
-    title: "Business & Workflow Automation — 7Aether",
+    title: "Business & Workflow Automation — 7aether",
     description:
-      "App integrations, scheduled tasks and notifications that keep stock, accounts and support in sync — workflow automation by 7Aether, Ahmedabad.",
+      "App integrations, scheduled tasks and notifications that keep stock, accounts and support in sync — workflow automation by 7aether, Ahmedabad.",
     intro:
       "When an order comes in, your stock, accounts and support team can all get the update without anyone copying the details.",
     points: ["App integrations", "Scheduled tasks", "Notifications"],
@@ -145,7 +145,7 @@ export const organizationJsonLd = {
   logo: `${SITE_URL}/mark.svg`,
   email: "hello@7aether.com",
   description:
-    "7Aether is a design and development studio in Ahmedabad, India. We build websites, apps, software and AI tools.",
+    "7aether is a design and development studio in Ahmedabad, India. We build websites, apps, software and AI tools.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Ahmedabad",

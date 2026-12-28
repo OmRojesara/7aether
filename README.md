@@ -1,4 +1,4 @@
-# 7Aether
+# 7aether
 
 Next.js (App Router, TypeScript) site for 7aether.com, converted from the static HTML/CSS/JS site on branch `nextjs-seo` with the same design and copy.
 

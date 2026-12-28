@@ -6,9 +6,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Web Design & Development Studio — 7Aether",
+  title: "Web Design & Development Studio — 7aether",
   description:
-    "7Aether is a design and development studio in Ahmedabad, India. We build websites, apps, software and AI tools.",
+    "7aether is a design and development studio in Ahmedabad, India. We build websites, apps, software and AI tools.",
   icons: { icon: [{ url: "/mark.svg?v=lime", type: "image/svg+xml" }] },
 };
 
