@@ -175,6 +175,7 @@ function start(){
  if(!paused&&!scrollY&&!location.hash)q('img',orb).animate([{scale:0,rotate:'-105deg'},{scale:1,rotate:'0deg'}],{duration:730,delay:820,easing:ease,fill:'backwards'})
  const sceneImage=q('img',scene)
  update=()=>{
+  hero.style.setProperty('--hp',clamp(scrollY/Math.max(1,hero.offsetHeight-innerHeight)))
   const H=innerHeight,w=why.getBoundingClientRect(),s=story.getBoundingClientRect()
   const p=paused?0:smooth((.73*H-w.top)/(.55*H+landingY*.52))
   const travel=smooth((p-.1)/.32)*(1-smooth((p-.77)/.22))

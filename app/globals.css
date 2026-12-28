@@ -593,3 +593,40 @@ html,body{overflow-x:clip}
 .giantMark{margin:6vw 0 -4vw}
 .giantMark img{width:44vw}
 }
+
+/* Giant 7 hero V3 (2026-12-28): "7 LANDS" — impact entrance, scroll choreography.
+   One idea: the mark drops in, then scroll pulls the words apart as the board rises. */
+.hero7{padding:0;min-height:175svh;--hp:0}
+.lead7{position:sticky;top:0;min-height:100svh;margin:0;padding:max(9vw,110px) var(--pad) 6vw;align-content:center}
+.hLine{display:block;will-change:transform}
+.hLine:nth-child(1){transform:translateX(calc(var(--hp)*-5vw))}
+.hLine:nth-child(2){transform:translateX(calc(var(--hp)*3.5vw))}
+.hLine:nth-child(3){transform:translateX(calc(var(--hp)*-8vw))}
+.lead7 h1{font-size:6.4vw}
+.heroCopy .heroSub,.heroActions{opacity:calc(1 - var(--hp)*1.5)}
+.giantMark{transform:translateY(calc(var(--hp)*-7vw)) rotate(calc(var(--hp)*-7deg)) scale(calc(1 - var(--hp)*.32));will-change:transform}
+.giantMark img{width:min(30vw,500px);animation:markLand 1.05s .45s cubic-bezier(.28,.1,.15,1) both}
+@keyframes markLand{
+0%{opacity:0;transform:translateY(-46vh) rotate(-16deg) scale(1.12)}
+58%{opacity:1;transform:translateY(0) rotate(2deg) scale(.96)}
+76%{transform:translateY(-2.2vw) rotate(-2deg) scale(1.02)}
+100%{opacity:1;transform:none}}
+.scrollCue{position:absolute;left:50%;bottom:3.2vw;translate:-50% 0;display:grid;justify-items:center;gap:2px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:calc(.75 - var(--hp))}
+.scrollCue span{animation:cueDrop 1.6s var(--ease) infinite}
+@keyframes cueDrop{50%{transform:translateY(6px)}}
+.hero7 .field{position:relative;z-index:3;background:var(--bg);margin-top:0}
+.hero7 .tile div{filter:saturate(.62)}
+@media(max-width:720px){
+.hero7{min-height:165svh}
+.lead7{padding:118px var(--pad) 8vw;align-content:start}
+.lead7 h1{font-size:15vw}
+.giantMark{margin:4vw 0 0}
+.giantMark img{width:52vw}
+.scrollCue{bottom:6vw}
+}
+@media(prefers-reduced-motion:reduce){
+.hero7{min-height:0}
+.lead7{position:static;min-height:0}
+.hLine,.giantMark{transform:none}
+.scrollCue{display:none}
+}
