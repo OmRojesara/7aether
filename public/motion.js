@@ -36,11 +36,11 @@ function start(){
  else{
   const start=performance.now()
   requestAnimationFrame(function count(t){
-   const value=Math.round(100*smooth((t-start)/420))
+   const value=Math.round(100*smooth((t-start)/740))
    q('em',loader).textContent=String(value).padStart(3,'0')+' %'
    if(value<100)requestAnimationFrame(count)
   })
-  setTimeout(()=>loader.remove(),900)
+  setTimeout(()=>loader.remove(),1500)
  }
  const words=['website','app','software','AI agent','online store','workflow','product']
  let word=0
@@ -53,7 +53,7 @@ function start(){
  }
  const ease='cubic-bezier(.25,.85,.25,1)'
  setInterval(()=>{
-  if(paused||document.hidden||scrollY>hero.offsetHeight*.65||!q('#word b'))return
+  if(paused||document.hidden||scrollY>hero.offsetHeight*.65)return
   const old=q('#word b'),next=document.createElement('b')
   next.textContent=words[word=(word+1)%words.length]
   old.after(next)
@@ -175,7 +175,6 @@ function start(){
  if(!paused&&!scrollY&&!location.hash)q('img',orb).animate([{scale:0,rotate:'-105deg'},{scale:1,rotate:'0deg'}],{duration:730,delay:820,easing:ease,fill:'backwards'})
  const sceneImage=q('img',scene)
  update=()=>{
-  hero.style.setProperty('--hp',clamp(scrollY/Math.max(1,hero.offsetHeight-innerHeight)))
   const H=innerHeight,w=why.getBoundingClientRect(),s=story.getBoundingClientRect()
   const p=paused?0:smooth((.73*H-w.top)/(.55*H+landingY*.52))
   const travel=smooth((p-.1)/.32)*(1-smooth((p-.77)/.22))
