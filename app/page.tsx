@@ -1,3 +1,4 @@
+import "./press.css";
 import type { Metadata } from "next";
 import { homeHtml } from "@/lib/content";
 import { faqJsonLd, pageMetadata } from "@/lib/site";
