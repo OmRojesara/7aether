@@ -1,3 +1,4 @@
+import styles from "./services.module.css";
 import type { Metadata } from "next";
 import Cta from "@/components/Cta";
 import { pageMetadata, services } from "@/lib/site";
@@ -22,7 +23,7 @@ export default function ServicesPage() {
           </p>
           <Cta href="/contact/" label="Start a project" />
         </div>
-        <nav className="svc-list" aria-label="Services">
+        <nav className={`svc-list ${styles.directory}`} aria-label="Services">
           {services.map((s) => (
             <a key={s.slug} href={`/services/${s.slug}/`}>
               <strong>{s.name}</strong>

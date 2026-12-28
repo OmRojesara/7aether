@@ -1,3 +1,4 @@
+import styles from "../services.module.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Cta from "@/components/Cta";
@@ -27,24 +28,43 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
   const others = services.filter((s) => s.slug !== service.slug);
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+    { name: service.name, path: `/services/${service.slug}/` },
+  ];
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map(({ name, path }, index) => ({
+      "@type": "ListItem", position: index + 1, name, item: SITE_URL + path,
+    })),
+  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.name,
     description: service.description,
     url: `${SITE_URL}/services/${service.slug}/`,
-    provider: { "@type": "ProfessionalService", name: "7aether", url: `${SITE_URL}/` },
-    areaServed: "IN",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    serviceType: service.name,
   };
   return (
     <main id="main">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbs]) }}
       />
       <div className="sub grid">
         <div>
-          <p className="note">Services</p>
+          <nav aria-label="Breadcrumb" className={styles.trail}>
+            {trail.map(({ name, path }, i) => (
+              <span key={path}>
+                {i > 0 && <span aria-hidden="true"> / </span>}
+                {i === trail.length - 1 ? <span aria-current="page">{name}</span> : <a href={path}>{name}</a>}
+              </span>
+            ))}
+          </nav>
           <h1>{service.name}</h1>
           <p>{service.intro}</p>
           <ul className="svc-points">
@@ -54,14 +74,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </ul>
           <Cta href="/contact/" label="Start a project" />
         </div>
-        <div>
-          <p>
-            We start with a call. Show us what’s slow, confusing or missing. We agree on the first
-            thing to fix, then design, build and launch together — and show your team how to run
-            it.
-          </p>
+        <div className={styles.guide}>
+          <h2>{service.exampleTitle}</h2>
+          <p>{service.example}</p>
+          <h2>How we’d build it</h2>
+          <p>{service.process}</p>
+          <details>
+            <summary>{service.question}</summary>
+            <p>{service.answer}</p>
+          </details>
           <div className="svc-more">
-            <p className="note">Other services</p>
+            <h2>Other services</h2>
             <ul>
               {others.map((s) => (
                 <li key={s.slug}>

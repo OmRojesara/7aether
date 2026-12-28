@@ -5,6 +5,7 @@ import { organizationJsonLd, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   metadataBase: new URL(SITE_URL),
   title: "Web Design & Development Studio — 7aether",
   description:

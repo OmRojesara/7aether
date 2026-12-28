@@ -3,9 +3,9 @@ import { homeHtml } from "@/lib/content";
 import { faqJsonLd, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Design & Development Studio — 7aether",
+  title: "Web Design & Software Development in Ahmedabad — 7aether",
   description:
-    "7aether is a design and development studio in Ahmedabad, India. We build websites, apps, software and AI tools.",
+    "Work with 7aether in Ahmedabad, India for web design, mobile apps, custom software and AI automation. Explore our seven services and start a project.",
   path: "/",
 });
 

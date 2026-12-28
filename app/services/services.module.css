@@ -1,0 +1,25 @@
+nav.directory, nav.trail {
+  position: static;
+  translate: none;
+  display: grid;
+  align-content: start;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  min-width: 0;
+}
+nav.trail { display: block; font-size: 15px; line-height: 1.6; }
+nav.trail a { font-size: inherit; padding: 0; text-decoration: underline; }
+.trail + h1 { overflow-wrap: anywhere; font-size: clamp(32px, 4.4vw, 86px); }
+.guide h2 { font-size: clamp(24px, 2.2vw, 42px); margin-bottom: .6em; }
+.guide p { line-height: 1.5; }
+.guide p + h2, .guide details { margin-top: 2rem; }
+.guide ul { padding: 0; list-style: none; }
+.guide a { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) {
+  nav.directory { margin-top: 2.5rem; }
+  nav.directory a { display: grid; gap: .4rem; font-size: 16px; }
+  nav.directory a span { text-align: left; }
+}
