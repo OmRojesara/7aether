@@ -547,3 +547,30 @@ html,body{overflow-x:clip}
 .svc-points li{border:1px solid #100f0f55;border-radius:999px;padding:.35rem .9rem}
 .svc-more{margin-top:3rem}
 .svc-more ul{line-height:2}
+
+/* Giant 7 hero (2026-12-28): the mark is the hero, copy sells, board stays as signature. */
+#loader{animation:wipe .45s .42s var(--ease) both}
+.hero7{overflow:clip}
+.lead7{grid-template-columns:1.25fr .75fr;align-items:center;padding-bottom:0;position:relative;z-index:3}
+.lead7 h1{font-size:7.4vw;line-height:.94}
+.lead7 h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.04em}
+.heroKicker{font-size:clamp(12px,.95vw,19px);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.6vw;animation:up .8s .45s var(--ease) both}
+.lead7 .heroSub{max-width:34vw;margin-top:1.8vw;animation:up .8s .6s var(--ease) both}
+.heroActions{display:flex;align-items:center;gap:1.6vw;margin-top:2.2vw;animation:up .8s .72s var(--ease) both}
+.heroCta{font-size:clamp(15px,1.15vw,23px);--h:clamp(48px,3.6vw,72px)}
+.heroLink{font-size:clamp(14px,1.05vw,21px);border-bottom:1px solid currentColor;padding-bottom:2px}
+.giantMark{display:grid;place-items:center;margin-bottom:-6vw;pointer-events:none}
+.giantMark img{width:min(34vw,560px);height:auto;filter:drop-shadow(0 2.2vw 0 #08080814);animation:markIn 1s .5s var(--ease) both}
+@keyframes markIn{from{opacity:0;transform:translateY(6vw) rotate(-7deg) scale(.92)}}
+.hero7 .field{margin-top:1vw}
+@media(max-width:720px){
+.lead7{display:block}
+.heroKicker{margin-bottom:18px}
+.lead7 h1{font-size:17vw}
+.lead7 .heroSub{max-width:94%;margin-top:20px}
+.heroActions{gap:22px;margin-top:26px}
+.giantMark{justify-items:end;margin:-8vw -6vw -16vw 0}
+.giantMark img{width:62vw}
+.hero7 .field{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.giantMark img{animation:none}}

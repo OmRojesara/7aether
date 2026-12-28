@@ -36,11 +36,11 @@ function start(){
  else{
   const start=performance.now()
   requestAnimationFrame(function count(t){
-   const value=Math.round(100*smooth((t-start)/740))
+   const value=Math.round(100*smooth((t-start)/420))
    q('em',loader).textContent=String(value).padStart(3,'0')+' %'
    if(value<100)requestAnimationFrame(count)
   })
-  setTimeout(()=>loader.remove(),1500)
+  setTimeout(()=>loader.remove(),900)
  }
  const words=['website','app','software','AI agent','online store','workflow','product']
  let word=0
@@ -53,7 +53,7 @@ function start(){
  }
  const ease='cubic-bezier(.25,.85,.25,1)'
  setInterval(()=>{
-  if(paused||document.hidden||scrollY>hero.offsetHeight*.65)return
+  if(paused||document.hidden||scrollY>hero.offsetHeight*.65||!q('#word b'))return
   const old=q('#word b'),next=document.createElement('b')
   next.textContent=words[word=(word+1)%words.length]
   old.after(next)
