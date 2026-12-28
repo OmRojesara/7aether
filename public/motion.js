@@ -30,7 +30,6 @@ const observe=new IntersectionObserver(entries=>entries.forEach(({isIntersecting
 all('.wrap .intro,.workspace,.deck,.faq details,.endMain').forEach(e=>{e.classList.add('reveal');observe.observe(e)})
 if(q('#board'))start()
 function start(){
- const why=q('.why'),story=q('#story'),scene=q('.scene'),win=q('.window'),answer=q('.answer'),asks=q('.asks'),stage=q('.workspace')
  const renderHero=kineticPress(q('#board'),q('.press'))
  document.body.classList.toggle('paused',paused)
  const play=q('#pause')
@@ -41,79 +40,46 @@ function start(){
   play.setAttribute('aria-label',paused?'Play motion':'Pause motion')
   refresh()
  }
- const copy=q('.why h2')
- const parts=copy.textContent.split(' ').map(w=>{const span=document.createElement('span');span.textContent=w+' ';return span})
- copy.replaceChildren(...parts)
- const pills=all('.asks span'),blocks=all('.backdrop div'),brackets=all('i',asks)
- const sceneImage=q('img',scene)
- update=()=>{
-  const H=innerHeight,w=why.getBoundingClientRect(),s=story.getBoundingClientRect()
-  renderHero()
-  if(w.top<H&&w.bottom>0){
-   const reveal=paused?1:smooth((.91*H-w.top)/(.5*H))
-   parts.forEach((part,i)=>part.style.opacity=.16+.84*clamp(reveal*(parts.length+3)-i))
+ const statement=q('.statement')
+ const words=all('h2 span',statement)
+ const prints=q('.prints')
+ const artwork=all('.artwork',prints)
+ const switches=all('.entry button')
+ function selectPrint(i){
+  switches.forEach((button,index)=>{
+   button.setAttribute('aria-expanded',String(i===index))
+   button.nextElementSibling.hidden=i!==index
+   artwork[index].classList.toggle('current',i===index)
+  })
+ }
+ switches.forEach((button,i)=>{
+  button.onclick=()=>{
+   selectPrint(i)
+   if(mobile.matches&&prints.getBoundingClientRect().top<0)
+    prints.scrollIntoView({block:'start',behavior:paused?'instant':'smooth'})
   }
-  const v=paused?1:smooth((H-s.top)/H)
-  const z=paused ? .72 : clamp(-s.top/(s.height-H||1))
-  const spread=smooth(z/.44),done=smooth((z-.73)/.22)
-  scene.style.clipPath='inset('+((1-v)*6)+'% round '+((1-v)*20)+'px)'
-  sceneImage.style.transform='scale('+(1.06+z*.14)+')'
-  win.style.width=(mobile.matches?89+3*spread:64+32*spread)+'%'
-  win.style.height=(mobile.matches?63+21*spread:38+30*spread)+'%'
-  win.style.opacity=1-done
-  win.style.transform='scale('+(1+done*.15)+')'
-
-  const k=smooth(z/.32)
-  asks.style.transform='scale('+(k*.55+.45)+')'
-  pills.forEach((el,i)=>{
-   const u=smooth((z-.08-i*.04)/.19)
-   el.style.opacity=u
-   el.style.transform='translateY('+(1-u)*36+'px) scale('+(u*.45+.55)+')'
-  })
-  brackets.forEach((el,i)=>el.style.opacity=k)
-  win.style.setProperty('--brackets',1-k)
-  answer.style.opacity=done
-  answer.style.transform='translateY('+(1-done)*70+'px)'
-  answer.inert=done<.6
-  const rect=stage.getBoundingClientRect(),progress=paused?1:smooth((H-rect.top)/Math.min(H*.75,rect.height))
-  q('.app',stage).style.transform='perspective(1000px) rotateX('+(1-progress)*14+'deg) scale('+(progress*.15+.85)+')'
-  blocks.forEach((e,i)=>e.style.transform='translateY('+((1-progress)*(i%2?16:-16))+'%)')
+ })
+ selectPrint(0)
+ prints.onpointermove=e=>{
+  if(paused||e.pointerType==='touch')return
+  const box=prints.getBoundingClientRect()
+  prints.style.setProperty('--mx',((e.clientX-box.left)/box.width-.5)*18+'%')
+  prints.style.setProperty('--my',((e.clientY-box.top)/box.height-.5)*12+'%')
  }
- draw()
+ prints.onpointerleave=()=>{
+  prints.style.removeProperty('--mx')
+  prints.style.removeProperty('--my')
+ }
+ update=()=>{
+  renderHero()
+  const rect=statement.getBoundingClientRect()
+  if(paused||rect.top<innerHeight&&rect.bottom>0){
+   const p=paused?1:clamp((innerHeight-rect.top)/(innerHeight*.78))
+   words.forEach((word,i)=>word.style.setProperty('--lit',.33+.67*clamp(p*(words.length+1)-i)))
+  }
+ }
  reduced.onchange=()=>{if(reduced.matches!==paused)play.click()}
- const phases=all('.phase'),buttons=all('.tabs button')
- let active=0
- function stageAt(i){
-  active=i
-  phases.forEach((el,n)=>{el.hidden=n!==i;buttons[n].setAttribute('aria-pressed',i===n)})
-  q('#progress').textContent='0'+(i+1)+' / 04'
-  q('.nextStage').firstChild.textContent=i===3?'First step ':'Next step '
-  blocks.forEach((e,n)=>e.className=['sky','lime','orange','sage','sand','yellow'][(i+n)%6])
- }
- buttons.forEach((el,i)=>el.onclick=()=>stageAt(i))
- q('.nextStage').onclick=()=>stageAt((active+1)%4)
- const cards=all('.card'),dots=all('.dots button'),deck=q('.deck')
- let index=0
- function show(i){
-  index=(i+cards.length)%cards.length
-  all('.layers i').forEach((layer,n)=>{
-   const c=getComputedStyle(q('.art',cards[(index+3-n)%cards.length])).backgroundColor
-   layer.style.background='linear-gradient(to right,#e5e5e5 50%,'+c+' 50%)'
-   if(!paused)layer.animate([{opacity:.28},{opacity:1}],{duration:600})
-  })
-  cards.forEach((el,n)=>{el.hidden=n!==index;dots[n].setAttribute('aria-pressed',index===n)})
- }
- all('.shape').forEach(shape=>all('b',shape).forEach((el,i)=>el.style.setProperty('--i',i)))
- dots.forEach((d,i)=>d.onclick=()=>show(i))
- all('.controls>button').forEach((el,i)=>el.onclick=()=>show(index+(i?1:-1)))
- deck.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){show(index+(e.key==='ArrowRight'?1:-1));dots[index].focus({preventScroll:true})}}
- let startX,startY
- deck.ontouchstart=e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY}
- deck.ontouchend=e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-startY))show(index+(dx<0?1:-1))}
- setInterval(()=>{
-  const r=deck.getBoundingClientRect()
-  if(!paused&&!document.hidden&&!deck.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&deck.matches(':hover'))&&r.top<innerHeight*.5&&r.bottom>innerHeight*.55)show(index+1)
- },6800)
+ draw()
 }
 if(q('form')){
  const form=q('form'),out=q('output'),service=new URLSearchParams(location.search).get('service')

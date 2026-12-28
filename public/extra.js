@@ -1,3 +1,4 @@
+if (!document.querySelector('.studio')) {
 // Closing sequence. The toolbar stays in the document throughout the transition.
 const finale=q('.finale'),foot=q('#footer'),inside=q('.inside'),base=q('.base'),rise=all('.rise span')
 const toolbar=all('.head > :is(.logo,nav,.cta,button)')
@@ -267,3 +268,5 @@ if(q('#roadmap')){
 }
 refresh()
 
+
+}
